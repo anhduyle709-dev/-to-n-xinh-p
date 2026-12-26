@@ -29,8 +29,8 @@ const $=id=>document.getElementById(id);
 function visual(kind,i){
 let svg="";
 if(kind==="fraction"||kind==="halves"){const count=kind==="fraction"?[2,3,1][i]:[1,2,3][i];svg='<svg viewBox="0 0 112 50">'+Array.from({length:4},(_,k)=>'<rect x="'+(k*27+2)+'" y="5" width="25" height="38" rx="2" fill="'+(k<count?'#aeb9c8':'#fff')+'" stroke="#53627a" stroke-width="1.4"/>').join("")+'</svg>';}
-if(kind==="berries"){const selected=[[0,1,2],[0,1,2,3],[0,2,4,5]][i];svg='<div class="berryrow">'+Array.from({length:8},(_,k)=>'<span style="display:inline-block;padding:1px 2px;'+(selected.includes(k)?'outline:1px dashed #df9d4b;border-radius:50%;':'')+'">🍓</span>').join("")+'</div>';}
-if(kind==="circles"){svg='<svg viewBox="0 0 112 60"><circle cx="'+(i===1?38:56)+'" cy="28" r="'+(i===2?17:23)+'" fill="none" stroke="#53627a" stroke-width="2"/>'+(i===0?'<circle cx="56" cy="28" r="3" fill="#53627a"/><text x="56" y="46" text-anchor="middle" font-size="10">O</text>':i===1?'<circle cx="38" cy="28" r="3" fill="#53627a"/><text x="38" y="45" text-anchor="middle" font-size="10">O</text>':'<circle cx="56" cy="28" r="3" fill="#53627a"/><text x="83" y="31" font-size="10">O</text>')+'</svg>';}
+if(kind==="berries"){const selected=[[0,1,2],[0,1,2,3],[0,1,2,4,5]][i];svg='<div class="berryrow">'+Array.from({length:8},(_,k)=>'<span style="display:inline-block;padding:1px 2px;'+(selected.includes(k)?'outline:1px dashed #df9d4b;border-radius:50%;':'')+'">🍓</span>').join("")+'</div>';}
+if(kind==="circles"){const px=[56,34,82][i];svg='<svg viewBox="0 0 112 60"><circle cx="56" cy="28" r="23" fill="none" stroke="#53627a" stroke-width="2"/><circle cx="'+px+'" cy="28" r="3" fill="#53627a"/><text x="'+px+'" y="46" text-anchor="middle" font-size="10">O</text></svg>';}
 return '<div class="figure-card">'+svg+'<small>Hình '+(i+1)+'</small></div>';
 }
 function optionContent(q,i){return q.kind?visual(q.kind,i):'<span>'+q.opts[i]+'</span>';}
